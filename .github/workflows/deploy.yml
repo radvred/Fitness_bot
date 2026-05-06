@@ -20,6 +20,6 @@ jobs:
           password: ${{ secrets.SERVER_PASSWORD }}
           script: |
             cd /home/radvred/Fitness_bot
-            git pull https://${{ secrets.GITHUB_TOKEN }}@github.com/radvred/Fitness_project.git main
+            git pull https://${{ secrets.GH_TOKEN }}@github.com/radvred/Fitness_project.git main
             docker build -t fitness_bot .
             docker restart fitness_bot
