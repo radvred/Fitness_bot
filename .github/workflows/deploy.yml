@@ -22,4 +22,6 @@ jobs:
             cd /home/radvred/Fitness_bot
             git pull https://${{ secrets.GH_TOKEN }}@github.com/radvred/Fitness_project.git main
             docker build -t fitness_bot .
-            docker restart fitness_bot
+            docker stop fitness_bot
+            docker rm fitness_bot
+            docker run -d --name fitness_bot --restart always fitness_bot 

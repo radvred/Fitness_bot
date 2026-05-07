@@ -1,0 +1,25 @@
+name: Deploy Fitness Bot
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Deploy to server
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          password: ${{ secrets.SERVER_PASSWORD }}
+          script: |
+            cd /home/radvred/Fitness_bot
+            git pull https://${{ secrets.GH_TOKEN }}@github.com/radvred/Fitness_project.git main
+            docker build -t fitness_bot .
+            docker restart fitness_bot
