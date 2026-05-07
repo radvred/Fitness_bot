@@ -117,16 +117,28 @@ async def get_activity(message: Message, state: FSMContext):
 
     calories = bmr * activity
 
+    # БЖУ одинаковые для всех целей (жиры и белки от веса)
+    fat = weight * 1
+    protein = weight * 2
+
+    # Углеводы считаются от калорийности каждой цели
+    carbs_maintain = (calories - (fat * 9 + protein * 4)) / 4
+    carbs_loss = ((calories - 300) - (fat * 9 + protein * 4)) / 4
+    carbs_gain = ((calories + 300) - (fat * 9 + protein * 4)) / 4
+
     restart_kb = ReplyKeyboardMarkup(
         keyboard=[[KeyboardButton(text="🔄 Рассчитать заново")]],
         resize_keyboard=True
     )
 
     await message.answer(
-        f"✅ Твоя норма калорий:\n\n"
-        f"🔥 Поддержание веса: *{calories:.0f}* ккал\n"
-        f"📉 Похудение: *{calories - 300:.0f}* ккал\n"
-        f"📈 Набор массы: *{calories + 300:.0f}* ккал",
+        f"✅ Твоя норма калорий и БЖУ:\n\n"
+        f"⚖️ *Поддержание веса:* {calories:.0f} ккал\n"
+        f"🥩 Б: {protein:.0f}г  🧈 Ж: {fat:.0f}г  🍞 У: {carbs_maintain:.0f}г\n\n"
+        f"📉 *Похудение:* {calories - 300:.0f} ккал\n"
+        f"🥩 Б: {protein:.0f}г  🧈 Ж: {fat:.0f}г  🍞 У: {carbs_loss:.0f}г\n\n"
+        f"📈 *Набор массы:* {calories + 300:.0f} ккал\n"
+        f"🥩 Б: {protein:.0f}г  🧈 Ж: {fat:.0f}г  🍞 У: {carbs_gain:.0f}г",
         parse_mode="Markdown",
         reply_markup=restart_kb
     )
